@@ -1,19 +1,19 @@
 -- This information tells other players more about the mod
-name = "SAMPLE"
+name = "Shiori"
 description = [[
-    󰀈 HololiveJP: SAMPLE 󰀈
+    󰀈 Hololive: Shiori 󰀈
 
     Stats:
         󰀍 150 󰀎 150 󰀓 150
     
     Perks:
-        󰀈 SAMPLE
-        󰀝 SAMPLE
-		󰀆 SAMPLE
+        󰀈 Shiori
+        󰀝 Shiori
+		󰀆 Shiori
     
     There is a config if you want to change her perks and other stats
     
-    Join SAMPLE here! 󰀈:
+    Join Shiori here! 󰀈:
     "URL"
             ]]
 author = "ZeroRyuk, CoolChilli"
@@ -69,7 +69,7 @@ end
 configuration_options = {
     Title("Language/言語"),
 	{
-		name = "esctemplate_language", 
+		name = "shiorin_dst_mod_language", 
 		label = "Language settings/言語設定",
 		hover = "Set language for some speechs and descriptions.",
 		options = 
@@ -84,9 +84,9 @@ configuration_options = {
     Title(""),
     Title("Basic Stats"),
     {
-		name = "esctemplate_health",
+		name = "shiorin_dst_mod_health",
 		label = "Health 󰀍",
-		hover = "How much health Esctemplate has?",
+		hover = "How much health shiorin_dst_mod has?",
 		options =	
 		{
 			{description = "50", data = 50},
@@ -104,9 +104,9 @@ configuration_options = {
 		default = 150,
 	},
 	{
-		name = "esctemplate_hunger",
+		name = "shiorin_dst_mod_hunger",
 		label = "Hunger 󰀎",
-		hover = "How much hunger Esctemplate has?",
+		hover = "How much hunger shiorin_dst_mod has?",
 		options =	
 		{
 			{description = "50", data = 50},
@@ -124,9 +124,9 @@ configuration_options = {
 		default = 150,
 	},
 	{
-		name = "esctemplate_sanity",
+		name = "shiorin_dst_mod_sanity",
 		label = "Sanity 󰀓",
-		hover = "How much sanity Esctemplate has?",
+		hover = "How much sanity shiorin_dst_mod has?",
 		options =	
 		{
 			{description = "50", data = 50},
@@ -144,9 +144,9 @@ configuration_options = {
 		default = 150,
 	},
 	{
-		name = "esctemplate_hunger_rate",
+		name = "shiorin_dst_mod_hunger_rate",
 		label = "Hunger Rate",
-		hover = "How long Esctemplate takes to get hungry?",
+		hover = "How long shiorin_dst_mod takes to get hungry?",
 		options =	
 		{
 			{description = "x0.1", data = 0.1},
@@ -171,9 +171,9 @@ configuration_options = {
 		default = 1,	
 	},
 	{
-		name = "esctemplate_movespeed",
+		name = "shiorin_dst_mod_movespeed",
 		label = "Movement Speed",
-		hover = "How fast Esctemplate can run?",
+		hover = "How fast shiorin_dst_mod can run?",
 		options =	
 		{
 			{description = "x0.1", data = 0.1},
@@ -198,9 +198,9 @@ configuration_options = {
 		default = 1,	
 	},
 	{
-		name = "esctemplate_dmg",
+		name = "shiorin_dst_mod_dmg",
 		label = "Damage Multiplier",
-		hover = "Esctemplate's attack damage multiplier.",
+		hover = "shiorin_dst_mod's attack damage multiplier.",
 		options =	
 		{
 			{description = "x0.1", data = 0.1},
@@ -227,9 +227,9 @@ configuration_options = {
     Title(""),
     Title("Others"),
 	{
-		name = "esctemplate_starting_items", 
+		name = "shiorin_dst_mod_starting_items", 
 		label = "Starting items",
-		hover = "What items should Esctemplate starts with?",
+		hover = "What items should shiorin_dst_mod starts with?",
 		options = 
 		{
 			{description = "OPTION 1", data = 0},
@@ -239,14 +239,14 @@ configuration_options = {
 		default = 1,
 	},
 	{
-		name = "esctemplate_voice",
+		name = "shiorin_dst_mod_voice",
 		label = "Character Voice",
-		hover = "What voice should Esctemplate use?",
+		hover = "What voice should shiorin_dst_mod use?",
 		options = soundOptions,
 		default = "willow",
 	},
     {
-		name = "esctemplate_clothes", 
+		name = "shiorin_dst_mod_clothes", 
 		label = "Hidden Ingame Armor",
 		hover = "Hides your Armor/Outer Clothing and Hats",
 		options = 

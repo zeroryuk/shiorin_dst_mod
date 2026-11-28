@@ -5,7 +5,7 @@ local RECIPETABS = GLOBAL.RECIPETABS
 -- NOTE Change images and items when you got them 
 
 -- NOTE Custom Crafting Tab
-local esctemplate_tab = AddRecipeTab("SAMPLE TAB NAME", 99, "images/inventoryimages/esctemplate_tab.xml", "esctemplate_tab.tex", "esctemplate")
+local shiorin_dst_mod_tab = AddRecipeTab("SAMPLE TAB NAME", 99, "images/inventoryimages/shiorin_dst_mod_tab.xml", "shiorin_dst_mod_tab.tex", "shiorin_dst_mod")
 
 -- NOTE SAMPLE RECIPETABS
 

@@ -1,5 +1,5 @@
 local MakePlayerCharacter = require "prefabs/player_common"
-local HiddenArmor = require "modifications.esctemplate_hidden_armor"
+local HiddenArmor = require "modifications.shiorin_dst_mod_hidden_armor"
 
 local assets = {
     Asset("SCRIPT", "scripts/prefabs/player_common.lua"),
@@ -7,19 +7,19 @@ local assets = {
 
 local start_inv = {}
 for k, v in pairs(TUNING.GAMEMODE_STARTING_ITEMS) do
-    start_inv[string.lower(k)] = v.ESCTEMPLATE
+    start_inv[string.lower(k)] = v.shiorin_dst_mod
 end
 local prefabs = FlattenTree(start_inv, true)
 
 -- When the character is revived from human
 local function onbecamehuman(inst)
 	-- Set speed when not a ghost (optional)
-	inst.components.locomotor:SetExternalSpeedMultiplier(inst, "esctemplate_speed_mod", 1 * TUNING.ESCTEMPLATE_MS)
+	inst.components.locomotor:SetExternalSpeedMultiplier(inst, "shiorin_dst_mod_speed_mod", 1 * TUNING.shiorin_dst_mod_MS)
 end
 
 local function onbecameghost(inst)
 	-- Remove speed modifier when becoming a ghost
-   inst.components.locomotor:RemoveExternalSpeedMultiplier(inst, "esctemplate_speed_mod")
+   inst.components.locomotor:RemoveExternalSpeedMultiplier(inst, "shiorin_dst_mod_speed_mod")
 end
 
 -- When loading or spawning the character
@@ -38,11 +38,11 @@ end
 -- This initializes for both the server and client. Tags can be added here.
 local common_postinit = function(inst) 
 	-- Minimap icon
-	inst.MiniMapEntity:SetIcon( "esctemplate.tex" )
+	inst.MiniMapEntity:SetIcon( "shiorin_dst_mod.tex" )
 
 	HiddenArmor(inst)
 
-	inst:AddTag("esctemplate")
+	inst:AddTag("shiorin_dst_mod")
 end
 
 -- This initializes for the server only. Components are added here.
@@ -51,26 +51,26 @@ local master_postinit = function(inst)
     inst.starting_inventory = start_inv[TheNet:GetServerGameMode()] or start_inv.default
 	
 	-- choose which sounds this character will play
-	inst.soundsname = TUNING.ESCTEMPLATE_VOICE
+	inst.soundsname = TUNING.shiorin_dst_mod_VOICE
 	
 	if inst.soundsname == "wathgrithr" or inst.soundsname == "webber" then
 		inst.talker_path_override = "dontstarve_DLC001/characters/"
 	end
 	
 	-- Stats	
-	inst.components.health:SetMaxHealth(TUNING.ESCTEMPLATE_HEALTH)
-	inst.components.hunger:SetMax(TUNING.ESCTEMPLATE_HUNGER)
-	inst.components.sanity:SetMax(TUNING.ESCTEMPLATE_SANITY)
+	inst.components.health:SetMaxHealth(TUNING.shiorin_dst_mod_HEALTH)
+	inst.components.hunger:SetMax(TUNING.shiorin_dst_mod_HUNGER)
+	inst.components.sanity:SetMax(TUNING.shiorin_dst_mod_SANITY)
 	
 	-- Damage multiplier (optional)
-    inst.components.combat.damagemultiplier = 1 * TUNING.ESCTEMPLATE_DPS
+    inst.components.combat.damagemultiplier = 1 * TUNING.shiorin_dst_mod_DPS
 	
 	-- Hunger rate (optional)
-	inst.components.hunger.hungerrate = 1 * TUNING.ESCTEMPLATE_HUNGER_RATE  * TUNING.WILSON_HUNGER_RATE
+	inst.components.hunger.hungerrate = 1 * TUNING.shiorin_dst_mod_HUNGER_RATE  * TUNING.WILSON_HUNGER_RATE
 	
 	inst.OnLoad = onload
     inst.OnNewSpawn = onload
 	
 end
 
-return MakePlayerCharacter("esctemplate", prefabs, assets, common_postinit, master_postinit, prefabs)
+return MakePlayerCharacter("shiorin_dst_mod", prefabs, assets, common_postinit, master_postinit, prefabs)

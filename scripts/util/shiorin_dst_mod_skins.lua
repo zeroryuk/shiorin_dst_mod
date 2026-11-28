@@ -312,16 +312,16 @@ function AddSkinnableCharacter(name)
 	SKINNABLE_CHARACTERS[name] = true
 end
 
-SKIN_AFFINITY_INFO.esctemplate = {
-	-- "esctemplate_shadow",
-	-- "esctemplate_survivor",
-	-- "esctemplate_victorian",
+SKIN_AFFINITY_INFO.shiorin_dst_mod = {
+	-- "shiorin_dst_mod_shadow",
+	-- "shiorin_dst_mod_survivor",
+	-- "shiorin_dst_mod_victorian",
 }
-PREFAB_SKINS["esctemplate"] = {
-	"esctemplate_none", 
-	-- "esctemplate_shadow",
-	-- "esctemplate_survivor",
-	-- "esctemplate_victorian",
+PREFAB_SKINS["shiorin_dst_mod"] = {
+	"shiorin_dst_mod_none", 
+	-- "shiorin_dst_mod_shadow",
+	-- "shiorin_dst_mod_survivor",
+	-- "shiorin_dst_mod_victorian",
 }
 
 PREFAB_SKINS_IDS = {}
@@ -332,4 +332,4 @@ for prefab,skins in pairs(PREFAB_SKINS) do
     end
 end
 
-AddSkinnableCharacter("esctemplate")
+AddSkinnableCharacter("shiorin_dst_mod")
