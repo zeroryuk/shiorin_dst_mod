@@ -229,7 +229,7 @@ configuration_options = {
 	{
 		name = "shiorin_dst_mod_starting_items", 
 		label = "Starting items",
-		hover = "What items should shiorin_dst_mod starts with?",
+		hover = "What items should Shiori starts with?",
 		options = 
 		{
 			{description = "OPTION 1", data = 0},
@@ -241,9 +241,9 @@ configuration_options = {
 	{
 		name = "shiorin_dst_mod_voice",
 		label = "Character Voice",
-		hover = "What voice should shiorin_dst_mod use?",
+		hover = "What voice should Shiori use?",
 		options = soundOptions,
-		default = "willow",
+		default = "wendy",
 	},
     {
 		name = "shiorin_dst_mod_clothes", 
