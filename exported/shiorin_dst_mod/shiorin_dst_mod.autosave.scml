@@ -34,9 +34,6 @@
         <file id="30" name="face/face-30.png" width="200" height="200" pivot_x="0.542747" pivot_y="0.570502"/>
         <file id="31" name="face/face-31.png" width="200" height="200" pivot_x="0.542747" pivot_y="0.570502"/>
         <file id="32" name="face/face-32.png" width="200" height="200" pivot_x="0.542747" pivot_y="0.570502"/>
-        <file id="33" name="face/face-2.png~" width="200" height="200" pivot_x="0" pivot_y="1"/>
-        <file id="34" name="face/face-10.png~" width="200" height="200" pivot_x="0" pivot_y="1"/>
-        <file id="35" name="face/face-1.png~" width="200" height="200" pivot_x="0" pivot_y="1"/>
     </folder>
     <folder id="1" name="headbase">
         <file id="0" name="headbase/headbase-0.png" width="300" height="300" pivot_x="0.520832" pivot_y="0.186585"/>
@@ -304,7 +301,7 @@
             </mainline>
             <timeline id="0" name="face_0_0">
                 <key id="0" spin="0">
-                    <object folder="0" file="10" x="-319.1125" y="183.299" angle="0"/>
+                    <object folder="0" file="0" x="-319.1125" y="183.299" angle="0"/>
                 </key>
             </timeline>
             <timeline id="1" name="headbase_hat_0_1">
