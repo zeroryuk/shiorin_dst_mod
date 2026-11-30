@@ -14,7 +14,7 @@ local prefabs = FlattenTree(start_inv, true)
 -- When the character is revived from human
 local function onbecamehuman(inst)
 	-- Set speed when not a ghost (optional)
-	inst.components.locomotor:SetExternalSpeedMultiplier(inst, "shiorin_dst_mod_speed_mod", 1 * TUNING.shiorin_dst_mod_MS)
+	inst.components.locomotor:SetExternalSpeedMultiplier(inst, "shiorin_dst_mod_speed_mod", 1 * TUNING.SHIORIN_DST_MOD_MS)
 end
 
 local function onbecameghost(inst)
@@ -43,6 +43,8 @@ local common_postinit = function(inst)
 	HiddenArmor(inst)
 
 	inst:AddTag("shiorin_dst_mod")
+	inst:AddComponent("reader")
+
 end
 
 -- This initializes for the server only. Components are added here.
@@ -51,22 +53,22 @@ local master_postinit = function(inst)
     inst.starting_inventory = start_inv[TheNet:GetServerGameMode()] or start_inv.default
 	
 	-- choose which sounds this character will play
-	inst.soundsname = TUNING.shiorin_dst_mod_VOICE
+	inst.soundsname = TUNING.SHIORIN_DST_MOD_VOICE
 	
 	if inst.soundsname == "wathgrithr" or inst.soundsname == "webber" then
 		inst.talker_path_override = "dontstarve_DLC001/characters/"
 	end
 	
 	-- Stats	
-	inst.components.health:SetMaxHealth(TUNING.shiorin_dst_mod_HEALTH)
-	inst.components.hunger:SetMax(TUNING.shiorin_dst_mod_HUNGER)
-	inst.components.sanity:SetMax(TUNING.shiorin_dst_mod_SANITY)
+	inst.components.health:SetMaxHealth(TUNING.SHIORIN_DST_MOD_HEALTH)
+	inst.components.hunger:SetMax(TUNING.SHIORIN_DST_MOD_HUNGER)
+	inst.components.sanity:SetMax(TUNING.SHIORIN_DST_MOD_SANITY)
 	
 	-- Damage multiplier (optional)
-    inst.components.combat.damagemultiplier = 1 * TUNING.shiorin_dst_mod_DPS
+    inst.components.combat.damagemultiplier = 1 * TUNING.SHIORIN_DST_MOD_DPS
 	
 	-- Hunger rate (optional)
-	inst.components.hunger.hungerrate = 1 * TUNING.shiorin_dst_mod_HUNGER_RATE  * TUNING.WILSON_HUNGER_RATE
+	inst.components.hunger.hungerrate = 1 * TUNING.SHIORIN_DST_MOD_HUNGER_RATE  * TUNING.WILSON_HUNGER_RATE
 	
 	inst.OnLoad = onload
     inst.OnNewSpawn = onload

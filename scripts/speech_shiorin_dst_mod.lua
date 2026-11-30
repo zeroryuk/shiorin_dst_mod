@@ -493,7 +493,7 @@ return {
 	},
 	DESCRIBE =
 	{
-		MULTIPLAYER_PORTAL = "This ought to be a scientific impossibility.",
+		MULTIPLAYER_PORTAL = "Huh.",
         MULTIPLAYER_PORTAL_MOONROCK = "I'm sure there's some scientific explanation for this.",
         MOONROCKIDOL = "I only worship science.",
         CONSTRUCTION_PLANS = "Stuff for science!",

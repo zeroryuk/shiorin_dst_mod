@@ -69,7 +69,7 @@ end
 configuration_options = {
     Title("Language/言語"),
 	{
-		name = "shiorin_dst_mod_language", 
+		name = "SHIORIN_DST_MOD_LANGUAGE", 
 		label = "Language settings/言語設定",
 		hover = "Set language for some speechs and descriptions.",
 		options = 
@@ -227,7 +227,7 @@ configuration_options = {
     Title(""),
     Title("Others"),
 	{
-		name = "shiorin_dst_mod_starting_items", 
+		name = "SHIORIN_DST_MOD_STARTING_ITEMS", 
 		label = "Starting items",
 		hover = "What items should Shiori starts with?",
 		options = 
@@ -239,7 +239,7 @@ configuration_options = {
 		default = 1,
 	},
 	{
-		name = "shiorin_dst_mod_voice",
+		name = "SHIORIN_DST_MOD_VOICE",
 		label = "Character Voice",
 		hover = "What voice should Shiori use?",
 		options = soundOptions,
