@@ -1,9 +1,11 @@
 require "prefabutil"
--- local miko_omikuji = require "modifications.miko_omikuji"
--- local check_blessings = require "modifications.miko_check_buff"
-
-local ARCHIVE_SCALING = 2.2
-local ARCHIVE_TRANSFORM_SCALING = 1.6
+local TechTree = require("techtree")
+local SHIORITREE = TechTree.Create({
+                SCIENCE = 2,
+                MAGIC = 3,
+            })
+local ARCHIVE_SCALING = 1.2
+local ARCHIVE_TRANSFORM_SCALING = 1.2
 function Default_PlayAnimation(inst, anim, loop)
     inst.AnimState:PlayAnimation(anim, loop)
 end
@@ -12,71 +14,6 @@ function Default_PushAnimation(inst, anim, loop)
     inst.AnimState:PushAnimation(anim, loop)
 end
 
---#region TRADER
-
-local function ontrade(inst, item, giver)
-    -- inst.SoundEmitter:PlaySound("dontstarve/common/wardrobe_close")
-    local result = miko_omikuji(inst,giver)
-    if result == "good" then
-        inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/catcoon/pounce")
-        inst:_PlayAnimation("goodluck")
-        inst:_PushAnimation("idle", true)
-    elseif result == "bad" then
-        inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/catcoon/yawn")
-        inst:_PlayAnimation("badluck")
-        inst:_PushAnimation("idle", true)
-    else
-        inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/catcoon/death")
-        inst:_PlayAnimation("idle",true)
-    end
-    check_blessings(inst,giver)
-end
-
-local function OnGetItemFromPlayer(inst, giver, item)
-    -- if item.prefab == "goldnugget" then
-    --     inst.SoundEmitter:PlaySound("dontstarve/common/wardrobe_open")
-    --     -- inst:_PlayAnimation("bless")
-    --     -- inst:_PushAnimation("idle", true)
-    --     inst:DoTaskInTime(0.5, ontrade, item, giver)
-    -- end
-end
-
-local function OnRefuseItem(inst, giver, item)
-    -- if inst.components.talker then
-    --     local buffs = giver.components.debuffable:GetDebugString()
-    --     if string.find(buffs, "buff_miko") and item == "goldnugget" then
-    --         inst.components.talker:Say(TUNING.shiorin_archive_LIMIT_USE_ONCE_A_DAY_SPEECH)
-    --     else
-    --         inst.components.talker:Say(TUNING.shiorin_archive_NEED_GOLD_SPEECH)
-    --     end
-    --     inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/catcoon/hiss")
-    -- end
-end
-
-local function AbleToAcceptTest(inst, item, giver)
-	-- if item.prefab == "goldnugget" then
-	-- 	local success = not inst:HasTag("burnt")
-	-- 	if not success then
-	-- 		OnRefuseItem(inst, giver, item)      
-	-- 	end
-    --     local buffs = giver.components.debuffable:GetDebugString()
-    --     if string.find(buffs, "buff_miko") then
-    --         inst:DoTaskInTime(1,function ()
-    --             check_blessings(inst,giver)
-    --         end)
-    --         inst.SoundEmitter:PlaySound("dontstarve_DLC001/creatures/catcoon/hiss")
-    --         success = false
-    --     end
-    --     return success
-	-- end
-	-- return true
-end
-
-local function AcceptTest(inst, item, giver)
-    -- return item.prefab == "goldnugget"
-end
-
---#endregion
 
 local function onhammered(inst, worker)
     if inst.components.burnable ~= nil and inst.components.burnable:IsBurning() then
@@ -91,8 +28,9 @@ end
 
 local function onhit(inst)
     if not inst:HasTag("burnt") then
-        inst:_PlayAnimation("hit")
-        inst:_PushAnimation("idle", true)
+        inst:_PlayAnimation("craft")
+        inst:_PushAnimation("active", true)
+        inst.SoundEmitter:PlaySound("dontstarve/ghost/ghost_use_bloodpump")
     end
 end
 
@@ -107,7 +45,92 @@ local function onload(inst, data)
         inst.components.burnable.onburnt(inst)
         inst:RemoveTag("shelter")
     end
+    local x,y,z = inst.Transform:GetWorldPosition()
+    inst.Transform:SetPosition(x,y+1,z)
 end
+
+local function onturnon(inst)
+    if inst._activetask == nil and not inst:HasTag("burnt") then
+        if inst.AnimState:IsCurrentAnimation("place") then
+            inst.AnimState:PushAnimation("active", true)
+        else
+            inst.AnimState:PlayAnimation("active", true)
+        end
+        if not inst.SoundEmitter:PlayingSound("proximity_loop") then
+            inst.SoundEmitter:PlaySound("dontstarve/ghost/ghost_howl_LP", "proximity_loop")
+        end
+    end
+end
+
+local function onturnoff(inst)
+    if inst._activetask == nil and not inst:HasTag("burnt") then
+        inst.AnimState:PushAnimation("idle", true)
+        inst.SoundEmitter:KillSound("proximity_loop")
+    end
+end
+
+local function doneact(inst)
+    inst._activetask = nil
+    if not inst:HasTag("burnt") then
+        if inst.components.prototyper.on then
+            onturnon(inst)
+        else
+            onturnoff(inst)
+        end
+    end
+end
+
+local function doonact(inst)--, soundprefix)
+    if inst._activecount > 1 then
+        inst._activecount = inst._activecount - 1
+    else
+        inst._activecount = 0
+        inst.SoundEmitter:KillSound("sound")
+    end
+    --inst.SoundEmitter:PlaySound("dontstarve/common/researchmachine_"..soundprefix.."_ding")
+end
+
+
+local function onactivate(inst)
+    if not inst:HasTag("burnt") then
+        inst.AnimState:PlayAnimation("active", true)
+        if not inst.SoundEmitter:PlayingSound("sound") then
+            inst.SoundEmitter:PlaySound("dontstarve/common/rebirth_amulet_raise","sound")
+            inst.SoundEmitter:SetVolume("sound", 0.5) -- TODO(JBK): Remove this line after audio engineer lowers this in the source sound file.
+        end
+        inst._activecount = inst._activecount + 1
+        inst:DoTaskInTime(2.5, doonact)--, soundprefix)
+        if inst._activetask ~= nil then
+            inst._activetask:Cancel()
+        end
+        inst._activetask = inst:DoTaskInTime(inst.AnimState:GetCurrentAnimationLength() + 2 * FRAMES, doneact)
+    end
+end
+
+local function onbuilt(inst, data)
+    inst.AnimState:PlayAnimation("place")
+    inst.AnimState:PushAnimation("idle", false)
+    inst.SoundEmitter:PlaySound("wickerbottom_rework/bookstation/place")
+    local x,y,z = inst.Transform:GetWorldPosition()
+    inst.Transform:SetPosition(x,y+1,z)
+end
+
+local function onopen(inst)
+    if not inst:HasTag("burnt") then
+        inst.AnimState:PlayAnimation("hit")
+        inst.AnimState:PushAnimation(inst.components.prototyper.on and "proximity_loop" or "idle", inst.components.prototyper.on)
+        inst.SoundEmitter:PlaySound("dontstarve/wilson/chest_open")
+    end
+end
+
+local function onclose(inst)
+    if not inst:HasTag("burnt") then
+        inst.AnimState:PlayAnimation("hit")
+        inst.AnimState:PushAnimation(inst.components.prototyper.on and "proximity_loop" or "idle", inst.components.prototyper.on)
+        inst.SoundEmitter:PlaySound("dontstarve/wilson/chest_close")
+    end
+end
+
 
 local function createmachine(name)
     local assets =
@@ -115,8 +138,9 @@ local function createmachine(name)
         Asset("ANIM", "anim/"..name..".zip"),
         Asset("ATLAS", "images/inventoryimages/"..name..".xml"),
         Asset("IMAGE", "images/inventoryimages/"..name..".tex"),
-        Asset( "IMAGE", "images/map_icons/"..name..".tex" ),
-        Asset( "ATLAS", "images/map_icons/"..name..".xml" ),
+        Asset("IMAGE", "images/map_icons/"..name..".tex" ),
+        Asset("ATLAS", "images/map_icons/"..name..".xml" ),
+        Asset("SOUND", "sound/common.fsb"),
     }
 
     local prefabs =
@@ -138,12 +162,15 @@ local function createmachine(name)
         inst.entity:AddMiniMapEntity()
         inst.entity:AddSoundEmitter()
         inst.entity:AddNetwork()
+        inst.entity:AddDynamicShadow()
+
 
         MakeObstaclePhysics(inst, ARCHIVE_SCALING/2)
 
+        inst.DynamicShadow:SetSize(6, 2)
+
         inst.Transform:SetScale(ARCHIVE_TRANSFORM_SCALING,ARCHIVE_TRANSFORM_SCALING,ARCHIVE_TRANSFORM_SCALING)
         inst.AnimState:SetScale(ARCHIVE_SCALING/ARCHIVE_TRANSFORM_SCALING,ARCHIVE_SCALING/ARCHIVE_TRANSFORM_SCALING)
-        
         inst.MiniMapEntity:SetPriority(5)
         inst.MiniMapEntity:SetIcon(name..".tex")
 
@@ -151,12 +178,14 @@ local function createmachine(name)
         inst.AnimState:SetBuild(name)
         inst.AnimState:PlayAnimation("idle",true)
 
-        if not TUNING.ENABLE_ARCHIVE_UNDESTROYABLE then
+        if not TUNING.ENABLE_SHAMUSHO_UNDESTROYABLE then
             inst:AddTag("structure")
         end
-        inst:AddTag("trader")
         inst:AddTag("shelter")
         inst:AddTag("antlion_sinkhole_blocker")
+        inst:AddTag("structure")
+        inst:AddTag("giftmachine")
+        inst:AddTag("prototyper")
 
         MakeSnowCoveredPristine(inst)
 
@@ -165,20 +194,17 @@ local function createmachine(name)
         if not TheWorld.ismastersim then
             return inst
         end
-
+        inst._activecount = 0
 
         inst:AddComponent("inspectable")
 
         inst:AddComponent("talker")
 
-        inst:AddComponent("trader")
-
-
-
-        inst.components.trader:SetAbleToAcceptTest(AbleToAcceptTest)
-        inst.components.trader:SetAcceptTest(AcceptTest)
-        inst.components.trader.onaccept = OnGetItemFromPlayer
-        inst.components.trader.onrefuse = OnRefuseItem
+        inst:AddComponent("prototyper")
+        inst.components.prototyper.onturnon = onturnon
+        inst.components.prototyper.onturnoff = onturnoff
+        inst.components.prototyper.trees = SHIORITREE
+        inst.components.prototyper.onactivate = onactivate
 
         inst:ListenForEvent("onbuilt", onbuilt)
 

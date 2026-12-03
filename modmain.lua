@@ -1,6 +1,7 @@
 PrefabFiles = {
 	"shiorin_dst_mod",
 	"shiorin_dst_mod_none",
+    "shiorin_archive"
 }
 
 Assets = {
@@ -39,6 +40,7 @@ Assets = {
 }
 
 AddMinimapAtlas("images/map_icons/shiorin_dst_mod.xml")
+AddMinimapAtlas("images/map_icons/shiorin_archive.xml")
 
 
 modimport("scripts/util/shiorin_dst_mod_settings.lua")
